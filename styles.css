@@ -347,6 +347,8 @@ figure { margin: 0; }
     font-size: 1.08rem;
     line-height: 1.7;
     color: var(--muted);
+    text-align: justify;
+    hyphens: auto;
 }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
@@ -512,67 +514,36 @@ figure { margin: 0; }
 .row-link:hover span { transform: translateX(4px); }
 
 
-/* ===== Open source (GitHub-style cards) ===== */
-.pr-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
+/* ===== Open source (skill-style rows: detail + PR link) ===== */
+.pr-list { list-style: none; margin: 0; padding: 0; }
+.pr-list li + li {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 0.5px solid var(--line);
 }
-
-.pr-card a {
-    height: 100%;
+.pr-list li {
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.35rem;
-    border-radius: 16px;
-    text-decoration: none;
-    color: inherit;
-    border: 1px solid transparent;
-    background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        linear-gradient(135deg, var(--line), var(--line)) border-box;
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
 }
-.pr-card a:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow);
-    background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        linear-gradient(135deg, var(--rose), var(--accent)) border-box;
-}
-
-.pr-repo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.82rem;
+.pr-detail { flex: 1 1 16rem; font-size: 0.95rem; color: var(--heading); }
+.pr-link {
+    flex-shrink: 0;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: var(--accent);
-}
-.pr-repo span { color: var(--muted); font-weight: 400; }
-.pr-repo svg { width: 0.95rem; height: 0.95rem; fill: currentColor; flex-shrink: 0; }
-
-.pr-card h3 { flex: 1; margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
-.pr-card a:hover h3 { color: var(--accent); }
-
-.pr-meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; }
-.pr-merged {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.22rem 0.65rem;
+    padding: 0.28rem 0.75rem;
     border-radius: 999px;
-    font-weight: 700;
-    color: #fff;
-    background: var(--maroon);
+    color: var(--heading);
+    text-decoration: none;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.pr-merged svg { width: 0.85rem; height: 0.85rem; fill: currentColor; }
-.pr-kind { font-weight: 600; color: var(--muted); }
+.pr-link span { display: inline-block; transition: transform 0.2s var(--ease); }
+.pr-link:hover { color: #fff; background: var(--maroon); border-color: var(--maroon); }
+.pr-link:hover span { transform: translateX(3px); }
 
 
 /* ===== Skills matrix ===== */
@@ -592,6 +563,8 @@ figure { margin: 0; }
 
 .skill-row dt { font-size: 0.95rem; font-weight: 700; color: var(--heading); }
 .skill-row dd { margin: 0; }
+.skill-matrix-wide .skill-row { grid-template-columns: 11rem minmax(0, 1fr); }
+.skill-matrix-wide .skill-row dt { white-space: nowrap; }
 .skill-row-soft p { margin: 0 0 0.75rem; font-size: 0.95rem; color: var(--muted); }
 
 
@@ -838,6 +811,7 @@ figure { margin: 0; }
 
     .skill-row,
     .edu-item { grid-template-columns: 1fr; gap: 0.5rem; padding-inline: 0.75rem; }
+    .skill-matrix-wide .skill-row { grid-template-columns: 1fr; }
 
 
     .hero-stats strong { font-size: 1.6rem; }

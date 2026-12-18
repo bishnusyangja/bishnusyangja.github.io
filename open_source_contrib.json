@@ -11,5 +11,10 @@ osc = [
     "package": "djangoproject.com",
     "url": "https://github.com/django/djangoproject.com/pull/2111",
     "title": "github minutes repo link added"
-  }
+  },
+  {
+    "package": "authlib",
+    "url": "https://github.com/authlib/authlib/pull/1103",
+    "title": "reject bad redirect_uri and empty PKCE values without crashing"
+  },
 ]

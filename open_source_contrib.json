@@ -18,5 +18,10 @@
     "package": "authlib",
     "url": "https://github.com/authlib/authlib/pull/1103",
     "title": "reject bad redirect_uri and empty PKCE values without crashing"
+  },
+  {
+    "package": "authlib",
+    "url": "https://github.com/authlib/authlib/pull/1107",
+    "title": "revoke the tokens of a reused refresh token"
   }
 ]

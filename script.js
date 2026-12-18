@@ -127,6 +127,81 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    /* ----- open source contributions (from open_source_contrib.json) ----- */
+    var ossList = document.getElementById('oss-list');
+    if (ossList) {
+        fetch('open_source_contrib.json', { cache: 'no-cache' })
+            .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+            })
+            .then(function (text) {
+                /* tolerate a leading "name =" and trailing commas */
+                var cleaned = text.trim()
+                    .replace(/^[A-Za-z_$][\w$]*\s*=\s*/, '')
+                    .replace(/;\s*$/, '')
+                    .replace(/,\s*([\]}])/g, '$1');
+                renderContributions(JSON.parse(cleaned));
+            })
+            .catch(function (err) {
+                console.error('Could not load open source contributions:', err);
+                ossList.innerHTML = '<p class="pr-detail">Could not load contributions right now.</p>';
+            });
+    }
+
+    function renderContributions(items) {
+        var byPackage = new Map();
+        items.forEach(function (item) {
+            if (!item || !item.package || !item.url) return;
+            if (!byPackage.has(item.package)) byPackage.set(item.package, []);
+            byPackage.get(item.package).push(item);
+        });
+
+        ossList.textContent = '';
+        byPackage.forEach(function (prs, pkg) {
+            var row = document.createElement('div');
+            row.className = 'skill-row reveal in';
+
+            var dt = document.createElement('dt');
+            dt.textContent = pkg;
+
+            var dd = document.createElement('dd');
+            var ul = document.createElement('ul');
+            ul.className = 'pr-list';
+
+            prs.forEach(function (pr) {
+                var li = document.createElement('li');
+
+                var detail = document.createElement('span');
+                detail.className = 'pr-detail';
+                detail.textContent = pr.title || '';
+
+                var link = document.createElement('a');
+                link.className = 'pr-link';
+                link.href = pr.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                var num = (pr.url.match(/\/pull\/(\d+)/) || [])[1];
+                link.textContent = (num ? 'PR #' + num : 'View') + ' ';
+                var arrow = document.createElement('span');
+                arrow.setAttribute('aria-hidden', 'true');
+                arrow.textContent = '→';
+                link.appendChild(arrow);
+
+                li.appendChild(detail);
+                li.appendChild(link);
+                ul.appendChild(li);
+            });
+
+            dd.appendChild(ul);
+            row.appendChild(dt);
+            row.appendChild(dd);
+            ossList.appendChild(row);
+        });
+
+        if (typeof updateProgress === 'function' && progress) updateProgress();
+    }
+
     /* ----- scroll progress bar ----- */
     var progress = document.querySelector('.scroll-progress');
     function updateProgress() {
